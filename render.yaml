@@ -1,19 +1,6 @@
 services:
   - type: web
-    name: samrajya
+    name: contactsheet
     runtime: node
     buildCommand: npm ci
     startCommand: npm start
-    envVars:
-      - key: ADMIN_PIN
-        generateValue: true
-      - key: SESSION_SECRET
-        generateValue: true
-      - key: DATABASE_URL
-        fromDatabase:
-          name: samrajya-db
-          property: connectionString
-databases:
-  - name: samrajya-db
-    databaseName: samrajya
-    user: samrajya
