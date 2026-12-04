@@ -1,21 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Samrajya: Trade &amp; War · Udyamita</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Rozha+One&display=swap"
-    />
-    <link rel="stylesheet" href="/style.css" />
-  </head>
-  <body>
-    <main id="app" aria-live="off"></main>
-    <div id="toast" role="status"></div>
-    <script src="/game-ui.js"></script>
-    <script src="/app.js"></script>
-  </body>
-</html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContactSheet — LinkedIn contact extractor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+</svg>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon"><span></span><span></span><span></span><span></span></span><span>contact<span class="brand-light">sheet</span><small>YOUR CONTACT WORKSPACE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#workspace"><svg><use href="#grid"/></svg> Contact extractor <span class="nav-dot"></span></a>
+    <div class="sidebar-bottom"><div class="side-icon"><svg><use href="#file"/></svg></div><strong>Simple data, better outreach.</strong><p>Turn your profile list into a useful contact sheet.</p><span>MADE FOR YOUR WORKFLOW <span>↗</span></span></div>
+  </aside>
+  <div class="main-wrap" id="workspace">
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash">/</span><strong>Contact extractor</strong></div><div class="top-right"><span class="status-dot"></span> YOUR WORKSPACE <span class="avatar">CS</span></div></header>
+    <main class="content">
+      <div class="page-heading"><div><div class="eyebrow"><span></span> CONTACT EXTRACTOR</div><h1>Good connections start here<span>.</span></h1><p>Bring your LinkedIn profiles together in one simple contact sheet.</p></div><div class="heading-badge"><span class="linkedin">in</span><span>BUILT FOR<br><strong>LinkedIn profiles</strong></span></div></div>
+      <section class="intro-card"><div class="intro-number">01 <span>/ 03</span></div><div><div class="section-kicker">LET'S GET STARTED</div><h2>Add your profiles</h2><p>Upload a list of LinkedIn profile links to find available contact details.</p></div><div class="intro-graphic" aria-hidden="true"><div class="graphic-line"></div><span class="g-small">in</span><span class="g-arrow">↗</span><span class="g-file"><svg><use href="#file"/></svg></span></div></section>
+      <div class="work-grid">
+        <section class="upload-card card"><div class="card-title"><div><h3>Upload your file</h3><p>Start with your spreadsheet of profile links.</p></div><span class="step-pill">STEP 01</span></div>
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Choose a spreadsheet to upload"><div class="upload-icon"><svg><use href="#upload"/></svg></div><strong>Drop your file here, or <span>browse</span></strong><p>Supports .xlsx and .csv files up to 5 MB</p><input id="fileInput" type="file" accept=".xlsx,.csv" hidden></div>
+          <div class="upload-footer"><div><svg><use href="#info"/></svg><span>Include a column with LinkedIn profile URLs</span></div><button class="text-button" id="pasteToggle">Or paste links <span>↗</span></button></div>
+          <div class="paste-area" id="pasteArea" hidden><label for="links">LinkedIn URLs <span>· one per line</span></label><textarea id="links" placeholder="https://www.linkedin.com/in/example/"></textarea><button class="secondary" id="addLinks">Add profiles <svg><use href="#arrow"/></svg></button></div>
+        </section>
+        <aside class="guide-card card"><div class="guide-heading"><span class="spark">✳</span><span>THE QUICK GUIDE</span></div><h3>From links to leads,<br>in a few clicks.</h3><div class="guide-step"><span>01</span><div><strong>Add your list</strong><p>Upload a spreadsheet or paste profile URLs.</p></div></div><div class="guide-step"><span>02</span><div><strong>Find available details</strong><p>Check personal and company profiles.</p></div></div><div class="guide-step"><span>03</span><div><strong>Export to Excel</strong><p>Take your contact sheet wherever you work.</p></div></div><div class="guide-note"><svg><use href="#info"/></svg> LinkedIn may restrict access or require sign-in. Unavailable profiles need review.</div></aside>
+      </div>
+      <section class="results-section"><div class="results-heading"><div><div class="section-kicker">YOUR WORKSPACE <span> / 02</span></div><h2>Profile results <span id="countPill">0</span></h2><p>Review your profiles and export your contact sheet.</p></div><div class="actions"><button id="clearBtn" class="clear-btn" disabled>Clear list</button><button id="extractBtn" class="secondary" disabled><span id="extractText">Find contacts</span> <svg><use href="#arrow"/></svg></button><button id="exportBtn" class="primary" disabled><svg><use href="#download"/></svg> Export Excel</button></div></div>
+        <div class="stats"><div class="stat"><span class="stat-icon blue"><svg><use href="#users"/></svg></span><div><small>PROFILES ADDED</small><strong id="totalStat">0</strong></div></div><div class="stat"><span class="stat-icon green"><svg><use href="#mail"/></svg></span><div><small>CONTACTS FOUND</small><strong id="foundStat">0</strong></div></div><div class="stat"><span class="stat-icon amber"><svg><use href="#clock"/></svg></span><div><small>NEEDS REVIEW</small><strong id="reviewStat">0</strong></div></div></div>
+        <div class="table-card"><div class="table-top"><div><strong>All profiles</strong><span id="tableCount">0 profiles</span></div><div class="table-note"><span class="status-dot"></span> YOUR CURRENT SESSION</div></div><div class="table-scroll"><table><thead><tr><th>PROFILE</th><th>DESIGNATION</th><th>EMAIL ADDRESS</th><th>PHONE NUMBER</th><th>STATUS</th></tr></thead><tbody id="tableBody"></tbody></table><div class="empty" id="emptyState"><div class="empty-icon"><svg><use href="#search"/></svg></div><strong>Your contact list starts here</strong><p>Upload a file or paste a few links to see your profiles here.</p></div></div><div class="table-bottom"><span id="tableFooter">Showing 0 profiles</span><span>PERSONAL & COMPANY PROFILES</span></div></div>
+      </section>
+      <footer><span>© ContactSheet <span class="foot-sep">·</span> Made for meaningful connections.</span><span>YOUR CONTACT WORKSPACE <span class="footer-star">✳</span></span></footer>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body></html>
